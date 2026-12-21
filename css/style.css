@@ -1,0 +1,221 @@
+
+@font-face {
+    font-family: "Bodoni Moda";
+    src: url("../fonts/BodoniModa-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #fcfaf7;
+    color: #29251f;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+h1, h2, .name {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+h1 {
+    margin: 0 0 30px;
+    font-size: clamp(3rem, 6vw, 5rem);
+}
+
+h2 {
+    margin: 24px 0 10px;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+p {
+    margin: 0 0 16px;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #47423d;
+}
+
+/* Links and keyboard navigation */
+a:link, a:visited {
+    color: #29251f;
+    text-decoration: none;
+    text-underline-offset: 6px;
+}
+
+nav a[aria-current="page"], main p a, a:hover {
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #764330;
+}
+
+a:active {
+    color: #572616;
+}
+
+a:focus-visible, button:focus-visible, video:focus-visible {
+    outline: 2px solid #764330;
+    outline-offset: 5px;
+}
+
+header, nav, footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 0 18px;
+    border-bottom: 1px solid #bdb6ac;
+}
+
+.name {
+    font-size: 2rem;
+}
+
+nav {
+    gap: clamp(16px, 4vw, 48px);
+    justify-content: center;
+}
+
+nav a, footer a {
+    padding: 8px 0;
+}
+
+footer {
+    gap: 12px;
+    border-top: 1px solid #bdb6ac;
+    padding: 20px 0;
+}
+
+footer p, footer a {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+main {
+    padding: 40px 0 56px;
+}
+
+.about, .gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+}
+
+img, video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* About Page */
+.about {
+    align-items: center;
+}
+
+.intro h1 {
+    margin-bottom: 22px;
+}
+
+.button, button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 14px 22px;
+    border: 1px solid #29251f;
+    background-color: transparent;
+    color: #29251f;
+    font: inherit;
+    cursor: pointer;
+}
+
+.button:hover, button:hover {
+    background-color: #29251f;
+    color: white;
+    text-decoration: none;
+}
+
+.button:active, button:active {
+    background-color: #764330;
+    color: white;
+}
+
+/* Visual Art and Lineora Page */
+.gallery {
+    align-items: start;
+}
+
+.medium {
+    font-size: 0.9rem;
+    color: #706050;
+    margin-bottom: 18px;
+}
+
+.brand-intro {
+    max-width: 760px;
+    margin-bottom: 44px;
+}
+
+.brand-intro h1 {
+    margin-bottom: 12px;
+}
+
+.brand-intro h2 {
+    margin: 0 0 22px;
+    font: 400 0.9rem Arial, sans-serif;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+/* Desktop */
+@media (min-width: 800px) {
+    header {
+        flex-direction: row;
+        padding: 32px 0;
+    }
+
+    main {
+        padding: 64px 0 80px;
+    }
+
+    .about {
+        grid-template-columns: 1.1fr 1fr;
+        column-gap: 7%;
+        min-height: 72vh;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 64px 4%;
+    }
+
+    .artwork img, .artwork video {
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        background-color: #f1eee9;
+    }
+}
+
+/* javascript */
+.gallery button {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding: 10px 18px;
+    transition: background-color 0.3s, color 0.3s;
+}
